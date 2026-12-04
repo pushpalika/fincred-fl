@@ -1,0 +1,23 @@
+# Publishes to PyPI when you publish a GitHub Release (uses PyPI Trusted Publishing,
+# so no API token is stored). One-time setup on pypi.org: Account > Publishing >
+# "Add a new pending publisher" with this repo, workflow "release.yml", environment "pypi".
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1

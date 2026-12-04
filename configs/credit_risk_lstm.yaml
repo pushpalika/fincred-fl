@@ -1,0 +1,41 @@
+# Reproduces the FL-LSTM setting (Chatterjee & Das) with leakage-safe evaluation.
+# Download credit_risk_dataset.csv from
+#   https://www.kaggle.com/datasets/laotse/credit-risk-dataset
+# and place it at data/credit_risk_dataset.csv
+name: credit_risk_lstm_dirichlet
+seed: 42
+output_dir: outputs
+
+data:
+  source: data/credit_risk_dataset.csv
+  local_test_size: 0.2
+
+partition:
+  method: dirichlet   # non-IID label skew across 4 institutions
+  num_clients: 4
+  alpha: 0.5
+
+train:
+  model: lstm
+  hidden_size: 32
+  num_layers: 1
+  dropout: 0.1
+  # The paper used SGD (lr 0.01, momentum 0.9, batch 32, 5 local epochs).
+  # Adam with fewer local epochs converges more reliably on non-IID clients;
+  # set optimizer: sgd and the values above to replicate the paper exactly.
+  optimizer: adam
+  lr: 0.003
+  momentum: 0.9
+  batch_size: 64
+  local_epochs: 2
+  rounds: 50
+  centralized_epochs: 20
+  resampling: undersample   # applied to each client's TRAIN split only
+
+strategy:
+  runs: [centralized, local, fedavg, fedprox]
+  fedprox_mu: 0.01
+
+fairness:
+  sensitive_feature: person_age   # age is a protected basis under ECOA / Reg B
+  threshold: 25

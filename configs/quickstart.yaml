@@ -1,0 +1,27 @@
+# Fast demo on synthetic data (~1 minute on a laptop CPU).
+name: quickstart
+seed: 42
+output_dir: outputs
+
+data:
+  source: synthetic
+  synthetic_rows: 12000
+  local_test_size: 0.2
+
+partition:
+  method: dirichlet
+  num_clients: 4
+  alpha: 1.0
+
+train:
+  model: mlp
+  hidden_size: 64
+  lr: 0.01
+  local_epochs: 1
+  rounds: 15
+  centralized_epochs: 8
+  resampling: none
+
+strategy:
+  runs: [centralized, local, fedavg, fedprox]
+  fedprox_mu: 0.01

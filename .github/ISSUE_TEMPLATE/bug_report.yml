@@ -1,0 +1,20 @@
+name: Bug report
+description: Something is broken or gives wrong results
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps / config to reproduce
+      render: yaml
+  - type: input
+    id: version
+    attributes:
+      label: fincred-fl version and Python version
+      placeholder: "fincred-fl 0.1.0, Python 3.11"

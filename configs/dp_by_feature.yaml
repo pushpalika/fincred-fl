@@ -1,0 +1,31 @@
+# Specialized lenders (each institution focuses on one loan purpose) with
+# differentially-private aggregation. Compare against the same config with
+# privacy.enabled: false to measure the cost of privacy.
+name: dp_specialized_lenders
+seed: 42
+output_dir: outputs
+
+data:
+  source: synthetic
+  synthetic_rows: 30000
+
+partition:
+  method: by_feature
+  feature: loan_intent
+  num_clients: 6
+
+train:
+  model: mlp
+  hidden_size: 64
+  local_epochs: 2
+  rounds: 40
+  centralized_epochs: 10
+
+strategy:
+  runs: [local, fedavg, fedprox]
+  fedprox_mu: 0.05
+
+privacy:
+  enabled: true
+  clip_norm: 1.0
+  noise_multiplier: 0.3

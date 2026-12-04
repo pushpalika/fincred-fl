@@ -1,0 +1,43 @@
+name: "I use fincred-fl"
+description: Tell us how you use fincred-fl (research, teaching, industry). It helps us prioritize and lets us list you as an adopter.
+title: "[Adopter] "
+labels: ["adoption"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for using fincred-fl! Anything you share here is public. Leave out anything confidential.
+  - type: input
+    id: who
+    attributes:
+      label: Name / organization (optional)
+      placeholder: "e.g. Jane Doe, University of X / FinCo risk team"
+  - type: dropdown
+    id: context
+    attributes:
+      label: Context
+      options:
+        - Academic research
+        - Teaching / coursework
+        - Industry (bank, fintech, credit union)
+        - Regulator / policy
+        - Personal learning
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How are you using it?
+      placeholder: "e.g. baseline for our FL credit scoring paper; evaluating FedProx on our partner banks' data"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to paper, thesis, course or project (optional)
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Listing
+      options:
+        - label: You may list me/my organization in ADOPTERS.md

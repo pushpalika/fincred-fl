@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+outputs/
+metrics-data/
+# Never commit datasets (licensing + privacy). Download them locally.
+data/*.csv
+.env

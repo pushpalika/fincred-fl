@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use fincred-fl, please cite both the software and the paper below."
+title: "fincred-fl: Federated Learning Toolkit for Privacy-Preserving Credit Risk Modeling"
+type: software
+version: 0.1.0
+date-released: "2026-12-04"   # update on each release
+license: MIT
+repository-code: "https://github.com/pushpalika/fincred-fl"
+# doi: 10.5281/zenodo.XXXXXXX   # add after the first Zenodo release
+keywords:
+  - federated learning
+  - credit scoring
+  - credit risk
+  - privacy-preserving machine learning
+  - fintech
+authors:
+  - family-names: Chatterjee
+    given-names: Pushpalika
+    email: pushpalika.chatterjee@gmail.com
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: Das
+    given-names: Apurba
+    email: das.apurba@outlook.com
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+preferred-citation:
+  type: conference-paper
+  title: "Federated Learning for Privacy-Preserving Credit Scoring Across Decentralized Financial Institutions"
+  authors:
+    - family-names: Chatterjee
+      given-names: Pushpalika
+    - family-names: Das
+      given-names: Apurba
+  collection-title: "PROCEEDINGS NAME (e.g. ICIDS 2025)"   # TODO: fill in
+  year: 2025                                               # TODO: confirm
+  # doi: "10.xxxx/xxxxx"                                    # TODO: add paper DOI

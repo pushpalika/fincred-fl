@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest a dataset, algorithm, metric or partition scheme
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like added and why?
+    validations:
+      required: true

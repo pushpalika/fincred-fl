@@ -1,0 +1,11 @@
+{
+  "title": "fincred-fl: Federated Learning Toolkit for Privacy-Preserving Credit Risk Modeling",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Chatterjee, Pushpalika"},
+    {"name": "Das, Apurba"}
+  ],
+  "keywords": ["federated learning", "credit scoring", "credit risk", "privacy", "fintech"],
+  "description": "Open-source toolkit and benchmark for federated credit risk modeling across simulated financial institutions, with leakage-safe evaluation, non-IID partitioning, FedAvg/FedProx, differential privacy and fairness metrics."
+}
