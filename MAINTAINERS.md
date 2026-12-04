@@ -11,7 +11,7 @@ Senior Software Engineering Manager in Payments
 
 ## Co-maintainer
 
-**Apurba Das** ([@APURBA_GITHUB_USERNAME](https://github.com/APURBA_GITHUB_USERNAME))
+**Apurba Das** ([@apurba-personal-project](https://github.com/apurba-personal-project))
 Lead QA Automation Engineer
 
 - Co-author of the underlying paper
