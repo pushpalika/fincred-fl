@@ -19,7 +19,7 @@ permissions:
 
 env:
   PYPI_PACKAGE: fincred-fl
-  MAINTAINERS: pushpalika,APURBA_GITHUB_USERNAME  # replace with Apurba's GitHub login
+  MAINTAINERS: pushpalika,apurba-personal-project
 
 jobs:
   snapshot:
